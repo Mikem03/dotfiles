@@ -1,0 +1,19 @@
+schema_version: 0
+
+flavor: go
+region: oregon
+shell: zsh
+
+tasks:
+  - name: install micro editor
+    command: |
+      sudo apt-get update && sudo apt-get install -y micro
+    when: on-create,on-restart
+    
+  - name: install zellij
+    command: |
+      cd /tmp
+      wget -q https://github.com/zellij-org/zellij/releases/latest/download/zellij-x86_64-unknown-linux-musl.tar.gz
+      tar -xzf zellij-x86_64-unknown-linux-musl.tar.gz
+      sudo mv zellij /usr/local/bin/zellij
+    when: on-create,on-restart

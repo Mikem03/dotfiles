@@ -1,0 +1,66 @@
+# Spacedust theme for micro, adapted from Ghostty spacedust palette
+
+[colors]
+# Basic UI
+"foreground"        "#ecf0c1"
+"background"        "#0a1e24"
+"cursor"            "#708284"
+"statusline"        "#684c31"
+"statusline.text"   "#fefff1"
+"tabbar"            "#0a1e24"
+"tabbar.text"       "#ecf0c1"
+"selected"          "#0a385c"
+"selected.text"     "#ffffff"
+
+# Line numbers
+"linenum"           "#83a7b4"
+"linenum.selected"  "#fefff1"
+
+# Gutter / whitespace
+"gutter"            "#0a1e24"
+"whitespace"        "#684c31"
+
+# Syntax: normal text
+"identifier"        "#ecf0c1"
+"operator"          "#ecf0c1"
+"delimiter"         "#ecf0c1"
+
+# Comments
+"comment"           "#83a7b4"
+
+# Strings
+"string"            "#aecab8"
+
+# Keywords / control
+"keyword"           "#e35b00"
+"conditional"       "#e35b00"
+"repeat"            "#e35b00"
+
+# Types / builtins
+"type"              "#67a0ce"
+"typeof"            "#67a0ce"
+"special"           "#06afc7"
+
+# Constants / numbers
+"constant"          "#e3cd7b"
+"number"            "#ffc878"
+"boolean"           "#ffc878"
+
+# Functions
+"function"          "#5cab96"
+"function.builtin"  "#06afc7"
+
+# Diagnostics
+"error"             "#ff8a3a"
+"warning"           "#e3cd7b"
+"message"           "#06afc7"
+
+# Search / matches
+"search"            "#0a385c"
+"search.text"       "#ffffff"
+
+# Diff
+"diff.added"        "#5cab96"
+"diff.removed"      "#e35b00"
+"diff.changed"      "#67a0ce"
+"diff.text"         "#fefff1"
