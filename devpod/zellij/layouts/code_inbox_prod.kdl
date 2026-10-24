@@ -1,0 +1,44 @@
+layout {
+
+  default_tab_template {
+    // top tab bar
+    pane size=1 borderless=true {
+      plugin location="zellij:tab-bar"
+    }
+    children
+    // bottom status bar
+    pane size=1 borderless=true {
+      plugin location="zellij:status-bar"
+    }
+  }
+
+  tab name="Prod DB" split_direction="vertical" {
+
+    pane split_direction="horizontal" size="40%" {
+      pane {
+        focus true
+        command "zsh"
+        args "-lc" "storage credential --technology soadbmysql --instance code_inbox_production --datastore code_inbox_production --environment production --ro; echo; echo '^ Use this username/password in DataGrip (host: 127.0.0.1, port 13306)'; exec zsh"
+      }
+      // 4. Instructions for the Mac-side SSH tunnel
+      pane {
+        command "zsh"
+        args "-lc" "printf '%s\\n' '=== RUN ON YOUR MAC (not the DevPod) ===' '' 'Once panes 2 (cerberus) and 3 (db tunnel) are up, open a terminal on your Mac and run:' '' '  ssh -N -L 127.0.0.1:13306:127.0.0.1:13306 mmeneses.devpod-us-or' '' 'Leave it running. Then in DataGrip connect to:' '  host: 127.0.0.1   port: 13306' '  user/password: from the credentials pane (--ro)' ''; exec zsh"
+      }
+    }
+
+    pane split_direction="horizontal" size="60%" {
+      pane {
+        command "zsh"
+        args "-lc" "cerberus -s grail-deployment-storage --no-status-page"
+      }
+      // 3. DB tunnel (replica -> DevPod port 13306), run from go-code root
+      pane cwd="~/go-code" {
+        command "zsh"
+        args "-lc" "cd ~/go-code && sleep 5 && ./src/code.uber.internal/infra/soadbmysql/scripts/tunnel_for_cluster.sh code_inbox_production replica 13306; exec zsh"
+      }
+    }
+
+  }
+
+}

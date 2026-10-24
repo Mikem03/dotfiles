@@ -1,0 +1,41 @@
+layout {
+
+  default_tab_template {
+    // top tab bar
+    pane size=1 borderless=true {
+      plugin location="zellij:tab-bar"
+    }
+    children
+    // bottom status bar
+    pane size=1 borderless=true {
+      plugin location="zellij:status-bar"
+    }
+  }
+
+  tab name="run dependencies" split_direction="vertical" {
+  	pane split_direction="horizontal" size="50%" {
+  		pane {
+  			command "zsh"
+			args "-lc" "cd ~/go-code/src/code.uber.internal/devexp/code_infra/code-inbox && cerberus"
+  		}
+  		pane start_suspended=true {
+  			command "zsh"
+			args "-lc" "cd ~/go-code/src/code.uber.internal/devexp/code_infra/code-inbox && make phab_tunnel"		
+  		}
+  	}
+
+  	pane split_direction="horizontal" size="50%" {
+  		pane {
+  			command "zsh"
+  			args "-lc" "cd ~/go-code/src/code.uber.internal/devexp/code_infra/code-inbox/cadence-local && docker-compose up"
+  		}
+  		pane cwd="~/go-code/src/code.uber.internal/devexp/code_infra/code-inbox" {
+  			focus true
+  			command "zsh"
+  			args "-lc" "cd ~/go-code/src/code.uber.internal/devexp/code_infra/code-inbox && make local_mysql_init && make redis"
+  		}
+  	}
+  		
+  }
+  
+}

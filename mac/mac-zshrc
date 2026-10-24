@@ -1,0 +1,19 @@
+PROMPT='%F{#e35b00}%~%f %# '
+export CLICOLOR=1
+export LSCOLORS=ExGxFxDxCxegedabagacad
+
+gopod() {
+  ssh mmeneses.devpod-us-or
+}
+
+webpod() {
+  ssh mmeneses-web.devpod-us-or
+}
+
+alias la='ls -a'
+alias ssh-db='ssh -N \
+  -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=60 \
+  -L 127.0.0.1:13306:127.0.0.1:13306 \
+  -L 127.0.0.1:13307:127.0.0.1:13307 \
+  mmeneses.devpod-us-or'

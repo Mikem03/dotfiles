@@ -3,6 +3,14 @@
 //
 
 keybinds clear-defaults=true {
+    normal {
+        bind "Alt m" {
+            NewTab {
+                layout "code_inbox_staging"
+            }
+            SwitchToMode "normal"
+        }
+    }
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
     }
@@ -582,3 +590,13 @@ default_mode "normal"
 // typically work best. Set to 0 to use the number of (physical) CPU cores.
 // Note: This only applies to web clients at the moment.
 // client_async_worker_tasks 4
+
+ui {
+  pane_frames true
+  status_bar {
+    enabled true
+  }
+  tab_bar {
+    enabled true
+  }
+}
